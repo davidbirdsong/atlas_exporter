@@ -13,14 +13,14 @@ const (
 )
 
 // NewMeasurement returns a new instance of `exorter.Measurement` for a HTTP measurement
-func NewMeasurement(id, ipVersion string, cfg *config.Config) *exporter.Measurement {
+func NewMeasurement(id, description, ipVersion string, cfg *config.Config) *exporter.Measurement {
 	opts := []exporter.MeasurementOpt{
-		exporter.WithHistograms(newRttHistogram(id, ipVersion, cfg.HistogramBuckets.HTTP.Rtt)),
+		exporter.WithHistograms(newRttHistogram(id, description, ipVersion, cfg.HistogramBuckets.HTTP.Rtt)),
 	}
 
 	if cfg.FilterInvalidResults {
 		opts = append(opts, exporter.WithValidator(&exporter.DefaultResultValidator{}))
 	}
 
-	return exporter.NewMeasurement(&httpExporter{id}, opts...)
+	return exporter.NewMeasurement(&httpExporter{id, description}, opts...)
 }

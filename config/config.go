@@ -17,6 +17,10 @@ type Config struct {
 	Measurements         []Measurement    `yaml:"measurements"`
 	HistogramBuckets     HistogramBuckets `yaml:"histogram_buckets"`
 	FilterInvalidResults bool             `yaml:"filter_invalid_results"`
+	// DescriptionLabel exports the description of each measurement, as stored in
+	// the RIPE Atlas API, as the `description` label. Costs one API call per
+	// measurement.
+	DescriptionLabel bool `yaml:"description_label"`
 }
 
 // HistogramBuckets defines buckets for several histograms

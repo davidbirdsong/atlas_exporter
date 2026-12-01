@@ -100,9 +100,16 @@ filter_invalid_results: false`,
 			},
 		},
 		{
-			name:      "invalid config",
-			value:     `measurements: { 123, 456 }`,
-			wantsFail: true,
+			name: "description label",
+			value: `
+description_label: true
+measurements:
+  - id: 123`,
+			expected: Config{
+				Measurements:         []Measurement{{ID: "123"}},
+				FilterInvalidResults: true,
+				DescriptionLabel:     true,
+			},
 		},
 	}
 

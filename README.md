@@ -84,6 +84,22 @@ histogram_buckets:
 filter_invalid_results: true
 ```
 
+#### Description label
+
+Measurement IDs can change over time, which makes PromQL keyed on the `measurement` label brittle. The description of a measurement usually stays the same across IDs (atlasctl and the Terraform and Pulumi providers write `[<namespace>:<name>:<cohort>]`). With `description_label` enabled, the exporter reads the description from the RIPE Atlas API and exports it as an additional `description` label next to `measurement`.
+
+```YAML
+description_label: true
+measurements:
+  - id: 8772164
+```
+
+```
+atlas_ping_avg_latency{description="[atlasctl:co-registry-a:high-freq]"}
+```
+
+The description is fetched once per measurement from the public RIPE Atlas API (5 second timeout) and cached for the life of the process. If the lookup fails, for example for a private measurement, the label stays empty and the lookup is retried after 5 minutes. The value is trimmed and truncated to 128 characters. The option is off by default. When it is off, or the description is empty, the label is exported as `description=""`, which Prometheus treats the same as the label being absent, so existing queries keep working. Ad hoc requests (`?measurement_id=`) get the label as well.
+
 ### Call metrics URI
 
 when using config file mode:

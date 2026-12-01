@@ -84,7 +84,7 @@ func (s *requestStrategy) getMeasurementForID(ctx context.Context, id string, ch
 
 	first := res[0]
 	ipVersion := exporter.IpVersionForMeasurement(first)
-	mes, err := measurementForType(first.Type(), id, ipVersion, s.cfg)
+	mes, err := measurementForType(first.Type(), id, descriptionFor(id, s.cfg), ipVersion, s.cfg)
 	if err != nil {
 		log.Errorln(err)
 		return

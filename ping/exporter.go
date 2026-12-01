@@ -24,11 +24,12 @@ var (
 )
 
 type pingExporter struct {
-	id string
+	id          string
+	description string
 }
 
 func init() {
-	labels = []string{"measurement", "probe", "dst_addr", "dst_name", "asn", "ip_version", "country_code", "lat", "long"}
+	labels = []string{"measurement", "description", "probe", "dst_addr", "dst_name", "asn", "ip_version", "country_code", "lat", "long"}
 	successDesc = prometheus.NewDesc(prometheus.BuildFQName(ns, sub, "success"), "Destination was reachable", labels, nil)
 	minLatencyDesc = prometheus.NewDesc(prometheus.BuildFQName(ns, sub, "min_latency"), "Minimum latency", labels, nil)
 	maxLatencyDesc = prometheus.NewDesc(prometheus.BuildFQName(ns, sub, "max_latency"), "Maximum latency", labels, nil)
@@ -44,6 +45,7 @@ func init() {
 func (m *pingExporter) Export(res *measurement.Result, probe *probe.Probe, ch chan<- prometheus.Metric) {
 	labelValues := []string{
 		m.id,
+		m.description,
 		strconv.Itoa(probe.ID),
 		res.DstAddr(),
 		res.DstName(),

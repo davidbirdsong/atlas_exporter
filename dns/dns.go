@@ -13,14 +13,14 @@ const (
 )
 
 // NewMeasurement returns a new instance of `exorter.Measurement` for a DNS measurement
-func NewMeasurement(id, ipVersion string, cfg *config.Config) *exporter.Measurement {
+func NewMeasurement(id, description, ipVersion string, cfg *config.Config) *exporter.Measurement {
 	opts := []exporter.MeasurementOpt{
-		exporter.WithHistograms(newRttHistogram(id, ipVersion, cfg.HistogramBuckets.DNS.Rtt)),
+		exporter.WithHistograms(newRttHistogram(id, description, ipVersion, cfg.HistogramBuckets.DNS.Rtt)),
 	}
 
 	if cfg.FilterInvalidResults {
 		opts = append(opts, exporter.WithValidator(&exporter.DefaultResultValidator{}))
 	}
 
-	return exporter.NewMeasurement(&dnsExporter{id}, opts...)
+	return exporter.NewMeasurement(&dnsExporter{id, description}, opts...)
 }
