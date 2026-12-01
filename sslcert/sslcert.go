@@ -13,12 +13,12 @@ const (
 )
 
 // NewMeasurement returns a new instance of `exorter.Measurement` for a SSL measurement
-func NewMeasurement(id string, cfg *config.Config) *exporter.Measurement {
+func NewMeasurement(id, description string, cfg *config.Config) *exporter.Measurement {
 	opts := []exporter.MeasurementOpt{}
 
 	if cfg.FilterInvalidResults {
 		opts = append(opts, exporter.WithValidator(&exporter.DefaultResultValidator{}))
 	}
 
-	return exporter.NewMeasurement(&sslCertExporter{id}, opts...)
+	return exporter.NewMeasurement(&sslCertExporter{id, description}, opts...)
 }

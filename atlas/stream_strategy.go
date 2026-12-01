@@ -104,7 +104,7 @@ func (s *streamingStrategy) add(m *measurement.Result, probe *probe.Probe) {
 	if !found {
 		var err error
 		ipVersion := exporter.IpVersionForMeasurement(m)
-		mes, err = measurementForType(m.Type(), msm, ipVersion, s.cfg)
+		mes, err = measurementForType(m.Type(), msm, descriptionFor(msm, s.cfg), ipVersion, s.cfg)
 		if err != nil {
 			log.Error(err)
 			return
